@@ -4,12 +4,12 @@
   "sources": {
     "X": {
       "checked_at": "2026-11-23T01:07:00Z",
-      "last_attempt_at": "2026-11-29T01:00:08Z",
+      "last_attempt_at": "2026-11-29T01:32:13Z",
       "status": "manual"
     },
     "YouTube": {
       "checked_at": "2026-11-23T00:07:00Z",
-      "last_attempt_at": "2026-11-29T01:00:08Z",
+      "last_attempt_at": "2026-11-29T01:32:13Z",
       "status": "not_configured"
     }
   },
