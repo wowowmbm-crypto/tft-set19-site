@@ -86,7 +86,7 @@
       (cards ? '<div id="sns-pickup-track" class="sns-pickup-grid" tabindex="0" aria-label="SNS投稿一覧">' + cards + '</div>' :
         '<p class="sns-disclaimer">直近3日以内に取得できる構成紹介はありません。次回の更新時に再確認します。</p>') +
       '<div class="sns-meta">' + freshness +
-      '<span class="sns-disclaimer">表示数・再生数は参考値です。投稿内容はPBE調整で変わる場合があります。</span></div>';
+      '<span class="sns-disclaimer">表示数・再生数は参考値です。パッチ更新で内容が変わることがあります。</span></div>';
 
     if (items.length) {
       var track = section.querySelector('#sns-pickup-track');
