@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026/11/29",
+  "checked_at": "2026/12/03",
   "window_hours": 72,
   "sources": {
     "X": {
-      "checked_at": "2026-11-23T01:07:00Z",
-      "last_attempt_at": "2026-11-29T01:32:13Z",
+      "checked_at": "2026/12/03",
+      "last_attempt_at": "2026-12-02 15:54:28Z",
       "status": "manual"
     },
     "YouTube": {
-      "checked_at": "2026-11-23T00:07:00Z",
-      "last_attempt_at": "2026-11-29T01:32:13Z",
-      "status": "not_configured"
+      "checked_at": "2026/12/03",
+      "last_attempt_at": "2026-12-02 15:54:28Z",
+      "status": "manual"
     }
   },
   "items": []

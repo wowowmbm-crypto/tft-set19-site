@@ -21,32 +21,33 @@ USER_AGENT = "TFT-Set19-Comp-Candidate-Scanner/1.0"
 MAX_ARTICLES = 12
 
 FEEDS = {
-    "mobalytics": {
-        "name": "Mobalytics",
-        "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps",
-    },
-    "tft_coach": {
-        "name": "TFT Coach",
-        "url": "https://tftcoach.com/set-19/comps",
+    "pivot": {
+        "name": "PivotTFT",
+        "url": "https://www.pivottft.com/comps/",
     },
 }
 
 # These aliases combine alternate guide names for one lineup and prevent a
 # known guide from appearing again as an unregistered composition candidate.
 ALIAS_GROUPS = {
-    "registered:hyperpop": ["Hyperpop Reroll", "Hype Train", "Hyperpop Ziggs"],
-    "registered:renata": ["Renata Guards", "Renata & the Bouncers", "Renata and the Bouncers", "Bodyguard Renata"],
-    "registered:malz": ["Malzahar Prodigy", "Malzart", "Prodigy Malzahar"],
-    "registered:ionic": ["Ionic Spark", "Ionic Icons", "Ionic Spark Jinx"],
-    "registered:beach": ["Beach Pop", "Beach Party", "Beach Pop Graves"],
+    "registered:hyperpop": ["Hyperpop Reroll", "Hype Train", "Hyperpop Ziggs", "Hyperpop Ziggs Reroll", "Ziggs Reroll"],
+    "registered:renata": ["Renata Guards", "Renata & the Bouncers", "Renata and the Bouncers", "Bodyguard Renata", "Renata Glasc Reroll"],
+    "registered:malz": ["Malzahar Prodigy", "Malzart", "Prodigy Malzahar", "Malzahar Reroll"],
+    "registered:ionic": ["Ionic Spark", "Ionic Icons", "Ionic Spark Jinx", "Vertical Ionic Spark Jinx"],
+    "registered:beach": ["Beach Pop", "Beach Party", "Beach Pop Graves", "Vertical Beach Pop Taliyah"],
     "registered:gufeng": ["Gu Feng", "Gu Feng Groove", "Gu Feng Xayah"],
-    "registered:disco": ["Nine at the Disco"],
-    "registered:wall": ["Wall of Sound"],
-    "registered:renegade": ["Renegade Radio"],
-    "registered:kda": ["K/DA Rising Stars"],
-    "candidate:classical-jhin": ["Classical Carnage", "Classical Jhin"],
+    "registered:disco": ["Nine at the Disco", "Jazz Jinx"],
+    "registered:wall": ["Wall of Sound", "Choreographer Ahri"],
+    "registered:renegade": ["Renegade Radio", "Swiftstriker Zeri"],
+    "registered:kda": ["K/DA Rising Stars", "K/DA Ahri"],
+    "registered:classical": ["Classical Carnage", "Classical Jhin"],
     "candidate:slayer-viego": ["Slayin Alive", "Slayer Viego"],
     "candidate:rock-vayne": ["We Will Rock You", "Rock Vayne"],
+    "candidate:jax-reroll": ["Bodyguard Jax Reroll", "Jax Reroll"],
+    "candidate:slayer-briar": ["Slayer Briar Reroll", "Briar Reroll"],
+    "candidate:ionic-gwen": ["Ionic Spark Gwen"],
+    "candidate:kda-akali": ["K/DA Akali Reroll"],
+    "candidate:pentakill-kayle": ["Pentakill Kayle"],
 }
 ALIAS_LOOKUP = {}
 for group, names in ALIAS_GROUPS.items():
@@ -145,90 +146,34 @@ def valid_source_url(url, hosts):
         return False
 
 
-def parse_mobalytics(html):
+def parse_pivot(html):
     parser = ListingParser()
     parser.feed(html)
-    guide_links = {}
-    for link in parser.links:
-        label = re.sub(r"\s+(?:TFT\s+)?Comp\s+Guide\s*[↗↗]*$", "", link["text"], flags=re.I).strip()
-        if label != link["text"]:
-            absolute = urljoin(FEEDS["mobalytics"]["url"], link["href"])
-            if valid_source_url(absolute, {"mobalytics.gg"}):
-                guide_links[normalize_title(label)] = absolute
-
-    items = {}
-    for heading in parser.headings:
-        match = re.match(r"([SA])\s*[- ]\s*tier\s*:\s*(.+)$", heading, flags=re.I)
-        if not match:
-            continue
-        tier, title = match.group(1).upper(), clean_text(match.group(2))
-        title = re.sub(r"\s+(?:Comp\s+Guide|Guide)\s*$", "", title, flags=re.I).strip()
-        key = normalize_title(title)
-        if not key or key in items:
-            continue
-        items[key] = {
-            "title": title,
-            "tier": tier,
-            "url": guide_links.get(key, FEEDS["mobalytics"]["url"]),
-        }
-    if not items:
-        raise RuntimeError("No S/A guide entries found; keeping the previous source snapshot")
-    return list(items.values())
-
-
-def parse_tft_coach(html):
-    parser = ListingParser()
-    parser.feed(html)
-
-    # The listing uses in-page anchors for its comp table, so its URLs may
-    # resolve to /set-19/comps#... instead of a nested /comps/<slug> route.
-    # Match linked labels to real section headings instead of assuming a URL
-    # shape that the site does not use.
-    heading_keys = {
-        normalize_title(entry["text"])
-        for entry in parser.heading_entries
-        if entry["tag"] in {"h2", "h3"} and len(normalize_title(entry["text"])) >= 4
-    }
     items = {}
     for link in parser.links:
-        title = clean_text(link["text"])
-        key = normalize_title(title)
-        if len(key) < 4 or key not in heading_keys:
-            continue
-        absolute = urljoin(FEEDS["tft_coach"]["url"], link["href"])
+        absolute = urljoin(FEEDS["pivot"]["url"], link["href"])
         parsed = urlparse(absolute)
-        if parsed.hostname != "tftcoach.com" or not parsed.path.startswith("/set-19/comps"):
+        match = re.match(r"^/comps/([^/]+)/?$", parsed.path)
+        if parsed.hostname not in {"pivottft.com", "www.pivottft.com"} or not match:
             continue
-        items.setdefault(key, {"title": title, "tier": None, "url": absolute})
-
-    # Keep discovery useful if the source removes the table links but retains
-    # its heading outline. Comp names are h3 sections; prose subheadings and
-    # FAQ questions are excluded.
-    if not items:
-        excluded = {
-            "reroll comps", "fast 8 comps: 4-cost carries", "fast 9 comps: late-game boards",
-            "the 15 comps at a glance", "faq", "know the set before you pick a comp",
-        }
-        excluded_keys = {normalize_title(name) for name in excluded}
-        for entry in parser.heading_entries:
-            title = clean_text(entry["text"])
-            key = normalize_title(title)
-            lowered = title.lower()
-            if entry["tag"] != "h3" or len(key) < 4 or key in excluded_keys:
-                continue
-            if lowered.startswith(("board ", "traits", "how to ", "what to ", "items", "to unlock", "what are ", "which ", "do i ", "is this ")):
-                continue
-            items.setdefault(key, {"title": title, "tier": None, "url": FEEDS["tft_coach"]["url"]})
-
-    if not items:
-        raise RuntimeError("No Set 19 composition entries found; keeping the previous source snapshot")
+        slug = match.group(1)
+        label = re.sub(r"\s+(?:TFT\s+)?Comp\s+Guide\s*[↗↗]*$", "", link["text"], flags=re.I).strip()
+        if not label or normalize_title(label) in {"guide", "readguide", "learnmore"}:
+            label = slug.replace("-", " ").title()
+        key = normalize_title(label)
+        if len(key) < 4:
+            continue
+        items.setdefault(key, {"title": label, "tier": None, "url": absolute})
+    if len(items) < 4:
+        raise RuntimeError("PivotTFT live guide links were not detected; retaining the previous snapshot.")
     return list(items.values())
+
 
 
 def refresh_feed(source_id, previous, now):
     config = FEEDS[source_id]
     old = previous.get(source_id, {}) if isinstance(previous, dict) else {}
-    parser = parse_mobalytics if source_id == "mobalytics" else parse_tft_coach
+    parser = parse_pivot
     try:
         items = parser(fetch_html(config["url"]))
         return {
@@ -254,8 +199,16 @@ def refresh_feed(source_id, previous, now):
 
 def registered_groups(site_html):
     registered = set()
-    for match in re.finditer(r"\{id:'([^']+)',name:'([^']*)',en:'([^']*)'", site_html):
-        comp_id, _, english = match.groups()
+    for comp_id, _, english in re.findall(
+        r'\{"id":"([^"]+)","name":"([^"]*)","en":"([^"]*)"', site_html
+    ):
+        if comp_id:
+            registered.add("registered:" + comp_id)
+        if english:
+            registered.add(group_key(english))
+    for comp_id, _, english in re.findall(
+        r"\{id:'([^']+)',name:'([^']*)',en:'([^']*)'", site_html
+    ):
         if comp_id:
             registered.add("registered:" + comp_id)
         if english:
@@ -277,12 +230,23 @@ def source_record(source_id, item, checked_at):
     }
     if item.get("tier") in {"S", "A", "B", "C"}:
         record["tier"] = item["tier"]
-    for key, maximum in (("avp", 8), ("win", 100), ("play_rate", 100)):
+    if source_id == "pivot" and item.get("type") in {"stats", "guide"}:
+        record["type"] = item["type"]
+    if isinstance(item.get("period"), str) and item["period"]:
+        record["period"] = item["period"][:80]
+    for key, maximum in (("avp", 8), ("win", 100), ("play_rate", 100), ("top4_rate", 100)):
         try:
             value = float(item.get(key))
         except (TypeError, ValueError):
             continue
         if 0 <= value <= maximum:
+            record[key] = value
+    for key in ("sample_size", "total_boards"):
+        try:
+            value = int(item.get(key))
+        except (TypeError, ValueError):
+            continue
+        if 0 <= value <= 10_000_000:
             record[key] = value
     return record
 
@@ -300,7 +264,7 @@ def build_candidate_data(site_html, stats_payload, notion_payload, feeds, now):
         if title not in record["titles"]:
             record["titles"].append(title)
         source = source_record(source_id, item, checked_at)
-        if source["url"] and not valid_source_url(source["url"], {"tft.ninja", "mobalytics.gg", "tftcoach.com", "notion.site"}):
+        if source["url"] and not valid_source_url(source["url"], {"tft.ninja", "pivottft.com", "notion.site"}):
             source["url"] = FEEDS.get(source_id, {}).get("url", "")
         if not any(existing["id"] == source["id"] and existing["url"] == source["url"] for existing in record["sources"]):
             record["sources"].append(source)
@@ -374,7 +338,7 @@ def build_candidate_data(site_html, stats_payload, notion_payload, feeds, now):
             "status": "ok" if stats_payload.get("source") else "unknown",
             "checked_at": stats_checked,
             "count": len(stats_items) if isinstance(stats_items, list) else 0,
-            "url": stats_payload.get("source", "https://tft.ninja/comps?e=pbe"),
+            "url": stats_payload.get("source", "https://tft.ninja/comps?e=live"),
         },
         "mobalytics": {key: feeds["mobalytics"].get(key) for key in ("name", "status", "checked_at", "last_attempt_at", "url")},
         "tft_coach": {key: feeds["tft_coach"].get(key) for key in ("name", "status", "checked_at", "last_attempt_at", "url")},
@@ -420,6 +384,14 @@ def main():
                         "title": title,
                         "tier": source.get("tier"),
                         "url": source.get("url", FEEDS[source_id]["url"]),
+                        "type": source.get("type"),
+                        "period": source.get("period"),
+                        "avp": source.get("avp"),
+                        "win": source.get("win"),
+                        "play_rate": source.get("play_rate"),
+                        "top4_rate": source.get("top4_rate"),
+                        "sample_size": source.get("sample_size"),
+                        "total_boards": source.get("total_boards"),
                     })
         if cached_items:
             cached_feed["items"] = list(cached_items.values())

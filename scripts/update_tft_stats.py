@@ -9,7 +9,7 @@ import re
 import unicodedata
 import urllib.request
 
-SOURCE_URL = "https://tft.ninja/comps?e=pbe"
+SOURCE_URL = "https://tft.ninja/comps?e=live"
 SITE_FILE = Path(__file__).resolve().parents[1] / "index.html"
 CANDIDATES_FILE = Path(__file__).resolve().parents[1] / "stats_candidates.json"
 REGISTERED_SOURCES = {
@@ -18,8 +18,10 @@ REGISTERED_SOURCES = {
     "malz": "Malzahar Reroll",
     "ionic": "Vertical Ionic Spark (Jinx)",
     "beach": "Vertical Beach Pop (Taliyah)",
-    "wall": "Juggernaut Graves",
-    "renegade": "Vertical Renegade",
+    "disco": "Jazz Jinx",
+    "classical": "Classical Jhin",
+    "wall": "Choreographer Ahri",
+    "renegade": "Swiftstriker Zeri",
 }
 MIN_PLAY_RATE = 0.3
 MAX_CANDIDATES = 12
@@ -175,14 +177,17 @@ def normalize_title(value):
 
 def registered_titles(site_html):
     titles = set(REGISTERED_SOURCES.values())
-    # Use the site's own English labels too, so a recognized guide does not
-    # reappear as a stats-only candidate when the source uses the same title.
+    # The current site stores each lineup as JSON in the page source.
+    for _, english_name in re.findall(
+        r'\{"id":"([^"]+)","name":"[^"]*","en":"([^"]*)"', site_html
+    ):
+        titles.add(english_name)
+    # Keep compatibility with the former object-literal format.
     for _, _, english_name in re.findall(
         r"\{id:'([^']+)',name:'([^']*)',en:'([^']*)'", site_html
     ):
         titles.add(english_name)
     return {normalize_title(title) for title in titles if title}
-
 
 def make_slug(title):
     base = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:42] or "comp"
@@ -213,28 +218,41 @@ def find_candidates(source_comps, registered):
     return candidates[:MAX_CANDIDATES]
 
 
-def update_registered_stats(site_html, source_comps):
-    updated = site_html
+def update_registered_stats(site_html, source_comps, checked_at):
+    match = re.search(r"const performanceStats=(\{.*?\});", site_html, flags=re.S)
+    if not match:
+        raise RuntimeError("Could not locate the performanceStats object in index.html.")
+    try:
+        performance = json.loads(match.group(1))
+    except json.JSONDecodeError as error:
+        raise RuntimeError("The site's performanceStats object is not valid JSON.") from error
+
     matched = 0
     for comp_id, title in REGISTERED_SOURCES.items():
         source = source_comps.get(title)
         if source is None:
-            print(f"No exact TFT Ninja match for {comp_id}; keeping its existing stats.")
+            # Never keep an older patch's values when the live source no longer
+            # has an exact title match.
+            performance.pop(comp_id, None)
+            print(f"No exact live TFT Ninja match for {comp_id}; removed its old statistics.")
             continue
-        pattern = re.compile(
-            rf"(?P<prefix>\b{re.escape(comp_id)}\s*:\s*\{{\s*avp\s*:\s*)[^,]+"
-            rf"(?P<middle>\s*,\s*win\s*:\s*)[^,]+",
-        )
-        replacement = lambda match: (
-            match.group("prefix") + f"{source['avp']:.2f}" +
-            match.group("middle") + f"{source['win']:.1f}"
-        )
-        updated, count = pattern.subn(replacement, updated, count=1)
-        if count != 1:
-            raise RuntimeError(f"Could not safely update the registered stats entry for: {comp_id}")
+        entry = {
+            "avp": source["avp"],
+            "win": source["win"],
+            "ref": title,
+            "match": "Silver+ · 直近1日",
+            "source": "TFT Ninja",
+            "url": SOURCE_URL,
+            "checked": checked_at,
+        }
+        if source.get("play_rate") is not None:
+            entry["play"] = source["play_rate"]
+        performance[comp_id] = entry
         matched += 1
-    return updated, matched
 
+    encoded = json.dumps(performance, ensure_ascii=False, separators=(",", ":"))
+    updated = site_html[:match.start(1)] + encoded + site_html[match.end(1):]
+    return updated, matched
 
 def update_checked_date(site_html, date):
     pattern = re.compile(r"const performanceCheckedAt=['\"][^'\"]*['\"];?")
@@ -246,9 +264,9 @@ def update_checked_date(site_html, date):
 
 def write_outputs(source_comps):
     original_site = SITE_FILE.read_text(encoding="utf-8-sig")
-    updated_site, matched = update_registered_stats(original_site, source_comps)
     now = datetime.now(timezone(timedelta(hours=9)))
     checked_at = now.strftime("%Y/%m/%d")
+    updated_site, matched = update_registered_stats(original_site, source_comps, checked_at)
     updated_site = update_checked_date(updated_site, checked_at)
 
     candidates = find_candidates(source_comps, registered_titles(original_site))

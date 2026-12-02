@@ -1,46 +1,40 @@
 TFT Set 19 構成データベース
+ライブ版・Patch 19.1（2026/12/03確認）
 
-更新とデータの扱い
+■ 更新のしかた
+GitHub Actions の「Update TFT Set 19 site data」は毎週日曜 09:00（日本時間）に実行されます。すぐに更新する場合は GitHub リポジトリの Actions → Update TFT Set 19 site data → Run workflow を選びます。
+統計や候補に変更があれば GitHub Actions が main にコミットし、Vercel が自動で再公開します。変化がなければ新しいコミットは作られません。
 
-■ 自動更新のタイミング
-GitHub Actions の「Update TFT Set 19 site data」は、毎週日曜 09:00（日本時間）に自動実行されます。手動更新する場合は、リポジトリの Actions → Update TFT Set 19 site data → Run workflow を選びます。
-変更があれば GitHub Actions がデータを main にコミットし、連携済みの Vercel がサイトを再デプロイします。変更がなければコミットも再デプロイも発生しません。
+■ 今回のライブデータ
+・TFT Ninja：Patch 19.1、Silver+、直近1日の平均順位・1位率・Pick率。構成名が一致したものだけ更新します。
+・PivotTFT：全ランクの12/1〜12/2統計を一部構成と新着候補に使用。サンプルゲーム数と集計期間を表示します。
+・オーグメント：MetaTFTのSet 19ライブ・Patch 19.1ティアリストを確認し、詳細画面に日本語の最優先候補を1種類表示します。レディアント、アーティファクト、紋章はMetaTFTのSet 19アイテム統計をもとに、キャリー／タンク別の代替候補を表示します。
+・構成候補：TFT Ninjaの統計とPivotTFTの公開ガイドから未登録候補を探します。候補はガイド、配置、アイテム、オーグメントを照合するまで確定構成には追加しません。
+・X：API連携なしの手動確認です。今回の直近72時間で現行ライブの構成を根拠付きで説明する投稿は確認できませんでした。
+・YouTube：今回手動確認し、ライブ環境の構成として確認できた投稿はありません。自動検索は YOUTUBE_API_KEY が登録された場合に動きます。
+・Notion：記事メタデータ取得は任意です。接続されていない場合、構成候補と統計の更新は続きます。
 
-■ 自動で更新される情報
-・TFT Ninja の PBE統計を取得し、登録済み構成は名称が一致した場合だけ数値を更新します。一致しない構成の数値は前回の値を保ちます。
-・新しい構成候補は TFT Ninja の統計、Mobalytics の Set 19 PBE Tier一覧、TFT Coach の Set 19構成一覧から自動検出します。別名と思われる候補をまとめ、各サイトの評価・統計・出典リンクを表示します。
-・Notionの新着記事メタデータも候補欄に表示します。タイトル、公開URL、投稿日、投稿者、パッチ名のみを読み取り、記事本文は取得しません。構成名と結び付かない記事は記事候補として分けて表示します。
-・候補の自動検出はガイドの自動作成ではありません。盤面、装備、オーグメント、配置、プレイ条件は出典を確認してから構成一覧へ追加します。取得に失敗した情報源は前回の結果を保持し、画面に状態を表示します。
-・YouTube は YOUTUBE_API_KEY を登録した場合に限り、直近72時間の TFT Set 19 動画を検索し、最大3件のピックアップを更新します。キー未登録や取得失敗時は、前回の表示を保ちます。
-・X は自動取得しません。X_BEARER_TOKEN はワークフローから呼び出されず、X API の利用料も発生しません。
-・この処理に ChatGPT / OpenAI のAPIキーやトークンは使いません。
+平均順位・1位率・Top4率・Pick率は情報源、集計期間、ランク帯、母数が異なります。別サイトの数値を直接比較せず、各カードの出典と期間を合わせて確認してください。PBE期の数値はライブデータとして再利用しません。
 
-■ Notion記事候補の週次取得（任意）
-NotionのSet 19データベースから、記事名・投稿日・投稿者・パッチ名・記事URLだけを読み取り、直近90日分を構成候補欄に表示します。本文の自動要約や、候補から構成一覧への自動登録はしません。
-自動取得する場合は、Notionで「コンテンツを読み取る」権限だけの内部連携を作り、Set 19データベースに接続を共有します。GitHubリポジトリの Settings → Secrets and variables → Actions → New repository secret に NOTION_API_KEY を登録してください。トークンはチャットやサイトのファイルに貼らないでください。データベースIDが既定値と異なる場合のみ、同じ画面の Variables に NOTION_DATABASE_ID を登録します。
-接続前も統計・YouTube更新は通常どおり動作し、Notion候補は未接続と表示します。API取得に失敗した場合は保存済み候補を保持します。
+この処理はChatGPT/OpenAIのトークンやAPIキーを使いません。GitHub Actionsの無料枠と、設定済みの場合はYouTube Data APIの割当を使います。YouTube APIキーがない場合は、SNS欄の自動更新は行われません。
 
-■ YouTube API キーの登録（任意）
-GitHub リポジトリの Settings → Secrets and variables → Actions → New repository secret を開き、名前を YOUTUBE_API_KEY として Google Cloud の YouTube Data API v3 キーを登録します。キーは GitHub Secrets にだけ置き、サイトのコードやチャットに貼らないでください。キーがない場合も統計の週次更新は動きます。
+■ 任意の連携設定
+YouTubeの自動検索：GitHub → Settings → Secrets and variables → Actions → New repository secret に YOUTUBE_API_KEY を登録します。キーはリポジトリ内のファイルやチャットに記載しないでください。
+Notion記事メタデータ：Notionの読み取り専用連携をデータベースに接続し、NOTION_API_KEY を GitHub Secrets に登録します。必要な場合のみ NOTION_DATABASE_ID を Actions Variables に登録します。本文は自動取得せず、記事名・URL・投稿日・投稿者・パッチ名だけを扱います。
 
-■ 構成・ガイドを確認する優先ソース
-まず、Set 19 の翻訳記事と構成ガイドがまとまった Notion を確認します。PBE 表記と投稿日が新しい記事を優先し、構成候補、プレイ条件、アイテム・オーグメントの根拠を拾います。
-Notion 翻訳まとめ（Set19）: https://busy-ziconium-740.notion.site/1d3859a65b0a80f8adc3c0378eb3b007?v=41a859a65b0a80af8014000c747530dd&p=41b859a65b0a80199190d863429bdd52&pm=s
-Notion の「構成紹介場所まとめ（PBE）」: https://busy-ziconium-740.notion.site/PBE-3b3859a65b0a80928f3bd7b2af81dadb?pvs=23
+■ 情報源
+TFT Ninjaライブ統計: https://tft.ninja/comps?e=live
+PivotTFT構成ガイド: https://www.pivottft.com/comps/
+PivotTFT統計: https://www.pivottft.com/stats/
+MetaTFT Set 19オーグメント: https://www.metatft.com/augments?set=19
+MetaTFT Artifact: https://www.metatft.com/items/artifact?set=19
+MetaTFT Radiant: https://www.metatft.com/items/radiant?set=19
+MetaTFT Emblem: https://www.metatft.com/items/emblem?set=19
+TFTAcademy Set 19: https://tftacademy.com/tierlist/comps/set19
+MetaTFT構成一覧: https://www.metatft.com/comps
+NotionのSet 19翻訳まとめ（優先確認先）: https://busy-ziconium-740.notion.site/1d3859a65b0a80f8adc3c0378eb3b007?v=41a859a65b0a80af8014000c747530dd&p=41b859a65b0a80199190d863429bdd52&pm=s
 
-Notion 内の構成紹介・照合先：
-・TFTAcademy Set 19: https://tftacademy.com/tierlist/comps/set19
-・MetaTFT PBE構成: https://www.metatft.com/pbe-comps
-・MetaTFT Pro構成: https://www.metatft.com/pro-comps?set=pbe
-・TFT Labs Set 19: https://tftlabs.cc/ko/s19
-・DataTFT PBE統計: https://www.datatft.com/explorerForPBE
-・TFT Pro Radar: https://tftproradar.com/
+Notionページはこの確認時にブラウザー用の取得手段から開けなかったため、今回の構成更新ではその内容を根拠にしていません。次回はアクセス可能かを確認し、ライブガイドとして一致する場合に反映します。
 
-Notion の記事だけを根拠に統計ランクを上げたり、構成を自動で追加したりはしません。PBEの最新記事を候補の発見に使い、統計サイトや別の構成ガイドと照合してから一覧へ反映します。日本語オーグメント名、推奨装備、配置、プレイ条件、ガイド文は人が根拠を確認して編集します。
-週次更新では Notion 記事のメタデータだけを自動取得します。記事の内容と統計を照合し、配置・装備・オーグメント・プレイ条件を確認してから手動で構成一覧へ反映してください。Notionの記事だけで評価を上げたり、構成を自動登録したりはしません。
-
-■ 実行結果の見方
-Actions の実行が Success でも、YouTubeキー未登録、名称照合なし、新規候補なしの場合があります。実行ログで各データ元の取得結果を確認してください。構成ガイドの内容は自動更新されないため、数値更新とガイド更新は別の作業です。
-
-■ 公開方法（Vercel）
-このサイトは静的ファイルで動作し、公開ページにAPIキーを置きません。GitHub リポジトリと Vercel プロジェクトを連携し、Framework Preset は Other、Build Command は空欄、Output Directory は . に設定します。設定済みの場合、main のコミットから自動デプロイされます。
+■ 配置・ガイド
+一覧の配置は盤面候補に基づく初期案です。対戦相手の位置、オーグメント、アイテム、チャンピオン解放条件を見て試合中に調整してください。オーグメントと構成条件はライブ情報に照合し、明確な根拠がない場合はゲーム内表示を優先します。

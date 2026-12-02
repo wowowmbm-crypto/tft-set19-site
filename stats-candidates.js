@@ -1,5 +1,5 @@
 (function () {
-  var SOURCE_URL = 'https://tft.ninja/comps?e=pbe';
+  var SOURCE_URL = 'https://tft.ninja/comps?e=live';
   var escapeHtml = function (value) {
     return String(value).replace(/[&<>"']/g, function (character) {
       return {

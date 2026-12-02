@@ -18,7 +18,7 @@
     try {
       var url = new URL(value);
       var host = url.hostname.toLowerCase();
-      var allowed = ['tft.ninja', 'mobalytics.gg', 'tftcoach.com', 'notion.site'];
+      var allowed = ['tft.ninja', 'pivottft.com', 'notion.site'];
       return url.protocol === 'https:' && allowed.some(function (domain) { return host === domain || host.endsWith('.' + domain); }) ? url.href : '';
     } catch (_) { return ''; }
   };
@@ -26,6 +26,7 @@
     if (source.id === 'tft_ninja') return 'TFT Ninja統計';
     if (source.id === 'mobalytics') return 'Mobalytics' + (source.tier ? ' ' + source.tier + '評価' : '');
     if (source.id === 'tft_coach') return 'TFT Coach提案';
+    if (source.id === 'pivot') return source.type === 'stats' ? 'PivotTFT統計' : 'PivotTFTガイド';
     if (source.id === 'notion') return 'Notion記事';
     return source.name || '情報源';
   };
@@ -57,7 +58,7 @@
       return item && typeof item.title === 'string' && safeUrl(item.url);
     }).slice(0, 6);
 
-    var states = ['tft_ninja', 'mobalytics', 'tft_coach', 'notion'].map(function (id) {
+    var states = ['tft_ninja', 'pivot', 'notion'].map(function (id) {
       var source = sources[id] || {};
       return sourceState(id, source);
     }).join('<span class="comp-status-separator">·</span>');
@@ -66,9 +67,13 @@
       var badges = candidate.sources.map(function (source) {
         return '<span class="comp-candidate-badge">' + escapeHtml(sourceLabel(source)) + '</span>';
       }).join('');
-      var stats = candidate.sources.find(function (source) { return source.id === 'tft_ninja'; });
-      var metricText = stats ? '平均順位 ' + Number(stats.avp).toFixed(2) + ' · 1位率 ' + Number(stats.win).toFixed(1) + '%' +
-        (Number.isFinite(Number(stats.play_rate)) ? ' · Pick ' + Number(stats.play_rate).toFixed(1) + '%' : '') : '統計未照合 · 配置や装備は未確認';
+      var stats = candidate.sources.find(function (source) { return source.id === 'tft_ninja' || source.id === 'pivot'; });
+      var metricText = stats ? (stats.period ? stats.period + ' · ' : '') + '平均順位 ' + Number(stats.avp).toFixed(2) +
+        (Number.isFinite(Number(stats.top4_rate)) ? ' · Top4 ' + Number(stats.top4_rate).toFixed(0) + '%' : '') +
+        ' · 1位率 ' + Number(stats.win).toFixed(1) + '%' +
+        (Number.isFinite(Number(stats.play_rate)) ? ' · Pick ' + Number(stats.play_rate).toFixed(1) + '%' : '') +
+        (Number.isFinite(Number(stats.sample_size)) ? ' · ' + Number(stats.sample_size).toLocaleString('ja-JP') + '戦' : '') :
+        '統計未照合 · 配置や装備は未確認';
       var links = candidate.sources.map(function (source) {
         var href = safeUrl(source.url);
         if (!href) return '';

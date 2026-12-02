@@ -111,9 +111,9 @@
       rows + '</tbody></table></div>' +
       '<p class="special-data-note">追加候補はMetaTFTのSet 19・直近3日アイテム統計を参考に、キャリー／タンクの役割別に選んでいます。構成ごとの個別成績ではないため、盤面や特性に合わせて選んでください。</p>' +
       '<div class="special-data-sources">' +
-      '<a href="https://www.metatft.com/items/artifact?set=TFTSet19" target="_blank" rel="noopener">MetaTFT Artifact ↗</a>' +
-      '<a href="https://www.metatft.com/items/radiant?set=TFTSet19" target="_blank" rel="noopener">Radiant ↗</a>' +
-      '<a href="https://www.metatft.com/items/emblem?set=TFTSet19" target="_blank" rel="noopener">Emblem ↗</a>' +
+      '<a href="https://www.metatft.com/items/artifact?set=19" target="_blank" rel="noopener">MetaTFT Artifact ↗</a>' +
+      '<a href="https://www.metatft.com/items/radiant?set=19" target="_blank" rel="noopener">Radiant ↗</a>' +
+      '<a href="https://www.metatft.com/items/emblem?set=19" target="_blank" rel="noopener">Emblem ↗</a>' +
       '</div>';
   }
 

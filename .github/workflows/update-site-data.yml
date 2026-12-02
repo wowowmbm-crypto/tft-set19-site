@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh recent PBE statistics and candidates
+      - name: Refresh recent live Set 19 statistics and candidates
         id: tft_stats
         continue-on-error: true
         run: python scripts/update_tft_stats.py

@@ -1,26 +1,20 @@
 {
-  "checked_at": "2026-11-29T01:32:13Z",
+  "checked_at": "2026-12-02 15:54:28Z",
   "sources": {
     "tft_ninja": {
-      "name": "TFT Ninja",
+      "name": "TFT Ninja · Patch 19.1ライブ",
       "status": "ok",
-      "checked_at": "2026/11/29",
-      "count": 0,
-      "url": "https://tft.ninja/comps?e=pbe"
+      "checked_at": "2026/12/03",
+      "url": "https://tft.ninja/comps?e=live",
+      "count": 0
     },
-    "mobalytics": {
-      "name": "Mobalytics",
-      "status": "stale",
-      "checked_at": "2026-11-24",
-      "last_attempt_at": "2026-11-29T01:32:13Z",
-      "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps"
-    },
-    "tft_coach": {
-      "name": "TFT Coach",
+    "pivot": {
+      "name": "PivotTFT · ライブ統計・ガイド",
       "status": "ok",
-      "checked_at": "2026-11-29T01:32:13Z",
-      "last_attempt_at": "2026-11-29T01:32:13Z",
-      "url": "https://tftcoach.com/set-19/comps"
+      "checked_at": "2026/12/02",
+      "last_attempt_at": "2026-12-02 15:54:28Z",
+      "url": "https://www.pivottft.com/comps/",
+      "count": 6
     },
     "notion": {
       "name": "Notion",
@@ -32,337 +26,149 @@
   },
   "candidates": [
     {
-      "id": "04703f6fd34a",
-      "name": "Slayin Alive",
-      "tier": "S",
-      "statistical": false,
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "mobalytics",
-          "name": "Mobalytics",
-          "title": "Slayin Alive",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps",
-          "checked_at": "2026-11-24",
-          "tier": "S"
-        },
-        {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "Slayer Viego",
-          "url": "https://tftcoach.com/set-19/comps#slayer-viego",
-          "checked_at": "2026-11-29T01:32:13Z"
-        }
-      ]
-    },
-    {
-      "id": "f44c9e68b733",
-      "name": "We Will Rock You",
-      "tier": "A",
-      "statistical": false,
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "mobalytics",
-          "name": "Mobalytics",
-          "title": "We Will Rock You",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps",
-          "checked_at": "2026-11-24",
-          "tier": "A"
-        },
-        {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "Rock Vayne",
-          "url": "https://tftcoach.com/set-19/comps#rock-vayne",
-          "checked_at": "2026-11-29T01:32:13Z"
-        }
-      ]
-    },
-    {
-      "id": "4de9bc1e294e",
-      "name": "Guns N Encores",
-      "tier": "S",
-      "statistical": false,
-      "source_count": 1,
-      "sources": [
-        {
-          "id": "mobalytics",
-          "name": "Mobalytics",
-          "title": "Guns N Encores",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps",
-          "checked_at": "2026-11-24",
-          "tier": "S"
-        }
-      ]
-    },
-    {
-      "id": "156d5aaf2583",
-      "name": "He's Electric",
-      "tier": "A",
-      "statistical": false,
-      "source_count": 1,
-      "sources": [
-        {
-          "id": "mobalytics",
-          "name": "Mobalytics",
-          "title": "He's Electric",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps",
-          "checked_at": "2026-11-24",
-          "tier": "A"
-        }
-      ]
-    },
-    {
-      "id": "6fdfc9c05b1e",
-      "name": "Smeech Operator",
-      "tier": "A",
-      "statistical": false,
-      "source_count": 1,
-      "sources": [
-        {
-          "id": "mobalytics",
-          "name": "Mobalytics",
-          "title": "Smeech Operator",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps",
-          "checked_at": "2026-11-24",
-          "tier": "A"
-        }
-      ]
-    },
-    {
-      "id": "6c2044d09f92",
-      "name": "Heartsteel Yone",
+      "id": "bodyguard-jax-reroll",
+      "name": "Bodyguard Jax Reroll",
       "tier": null,
-      "statistical": false,
+      "statistical": true,
       "source_count": 1,
       "sources": [
         {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "Heartsteel Yone",
-          "url": "https://tftcoach.com/set-19/comps#heartsteel-yone",
-          "checked_at": "2026-11-29T01:32:13Z"
+          "id": "pivot",
+          "type": "stats",
+          "name": "PivotTFT",
+          "title": "Bodyguard Jax Reroll",
+          "url": "https://www.pivottft.com/stats/",
+          "checked_at": "2026/12/02",
+          "period": "全ランク · 12/1〜12/2",
+          "avp": 4.04,
+          "top4_rate": 60,
+          "win": 13,
+          "play_rate": 1.6,
+          "sample_size": 11344,
+          "total_boards": 716994
         }
       ]
     },
     {
-      "id": "c8b83a4ec188",
-      "name": "Indie Seraphine",
+      "id": "slayer-briar-reroll",
+      "name": "Slayer Briar Reroll",
       "tier": null,
-      "statistical": false,
+      "statistical": true,
       "source_count": 1,
       "sources": [
         {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "Indie Seraphine",
-          "url": "https://tftcoach.com/set-19/comps#indie-seraphine",
-          "checked_at": "2026-11-29T01:32:13Z"
+          "id": "pivot",
+          "type": "stats",
+          "name": "PivotTFT",
+          "title": "Slayer Briar Reroll",
+          "url": "https://www.pivottft.com/stats/",
+          "checked_at": "2026/12/02",
+          "period": "全ランク · 12/1〜12/2",
+          "avp": 4.07,
+          "top4_rate": 59,
+          "win": 13,
+          "play_rate": 2.3,
+          "sample_size": 16342,
+          "total_boards": 716994
         }
       ]
     },
     {
-      "id": "45e6dc7a77a8",
-      "name": "K/DA Ahri",
+      "id": "ionic-spark-gwen",
+      "name": "Ionic Spark Gwen",
       "tier": null,
-      "statistical": false,
+      "statistical": true,
       "source_count": 1,
       "sources": [
         {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "K/DA Ahri",
-          "url": "https://tftcoach.com/set-19/comps#kda-ahri",
-          "checked_at": "2026-11-29T01:32:13Z"
+          "id": "pivot",
+          "type": "stats",
+          "name": "PivotTFT",
+          "title": "Ionic Spark Gwen",
+          "url": "https://www.pivottft.com/stats/",
+          "checked_at": "2026/12/02",
+          "period": "全ランク · 12/1〜12/2",
+          "avp": 4.16,
+          "top4_rate": 56,
+          "win": 13,
+          "play_rate": 4.9,
+          "sample_size": 34805,
+          "total_boards": 716994
         }
       ]
     },
     {
-      "id": "eb3823d31057",
+      "id": "kda-akali-reroll",
+      "name": "K/DA Akali Reroll",
+      "tier": null,
+      "statistical": true,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "type": "stats",
+          "name": "PivotTFT",
+          "title": "K/DA Akali Reroll",
+          "url": "https://www.pivottft.com/stats/",
+          "checked_at": "2026/12/02",
+          "period": "全ランク · 12/1〜12/2",
+          "avp": 4.19,
+          "top4_rate": 55,
+          "win": 16,
+          "play_rate": 6,
+          "sample_size": 42941,
+          "total_boards": 716994
+        }
+      ]
+    },
+    {
+      "id": "pentakill-kayle",
       "name": "Pentakill Kayle",
       "tier": null,
-      "statistical": false,
+      "statistical": true,
       "source_count": 1,
       "sources": [
         {
-          "id": "tft_coach",
-          "name": "TFT Coach",
+          "id": "pivot",
+          "type": "stats",
+          "name": "PivotTFT",
           "title": "Pentakill Kayle",
-          "url": "https://tftcoach.com/set-19/comps#pentakill-kayle",
-          "checked_at": "2026-11-29T01:32:13Z"
+          "url": "https://www.pivottft.com/stats/",
+          "checked_at": "2026/12/02",
+          "period": "全ランク · 12/1〜12/2",
+          "avp": 4.21,
+          "top4_rate": 57,
+          "win": 10,
+          "play_rate": 3.8,
+          "sample_size": 27090,
+          "total_boards": 716994
         }
       ]
     },
     {
-      "id": "2a33b63b5ccf",
-      "name": "R&B Mel",
+      "id": "rock-vayne",
+      "name": "Rock Vayne",
       "tier": null,
-      "statistical": false,
+      "statistical": true,
       "source_count": 1,
       "sources": [
         {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "R&B Mel",
-          "url": "https://tftcoach.com/set-19/comps#rnb-mel",
-          "checked_at": "2026-11-29T01:32:13Z"
-        }
-      ]
-    },
-    {
-      "id": "357210b183d8",
-      "name": "Swiftstriker Zeri",
-      "tier": null,
-      "statistical": false,
-      "source_count": 1,
-      "sources": [
-        {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "Swiftstriker Zeri",
-          "url": "https://tftcoach.com/set-19/comps#swiftstriker-zeri",
-          "checked_at": "2026-11-29T01:32:13Z"
-        }
-      ]
-    },
-    {
-      "id": "0e3a7dea680a",
-      "name": "True Damage Yasuo",
-      "tier": null,
-      "statistical": false,
-      "source_count": 1,
-      "sources": [
-        {
-          "id": "tft_coach",
-          "name": "TFT Coach",
-          "title": "True Damage Yasuo",
-          "url": "https://tftcoach.com/set-19/comps#true-damage-yasuo",
-          "checked_at": "2026-11-29T01:32:13Z"
+          "id": "pivot",
+          "type": "stats",
+          "name": "PivotTFT",
+          "title": "Rock Vayne",
+          "url": "https://www.pivottft.com/stats/",
+          "checked_at": "2026/12/02",
+          "period": "全ランク · 12/1〜12/2",
+          "avp": 4.27,
+          "top4_rate": 56,
+          "win": 8,
+          "play_rate": 4.3,
+          "sample_size": 31015,
+          "total_boards": 716994
         }
       ]
     }
   ],
-  "articles": [],
-  "note": "候補発見用です。統計・ガイドの掲載内容を確認する前に、盤面や装備を構成ガイドへ自動登録しません。",
-  "feeds": {
-    "mobalytics": {
-      "status": "stale",
-      "name": "Mobalytics",
-      "checked_at": "2026-11-24",
-      "last_attempt_at": "2026-11-29T01:32:13Z",
-      "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps",
-      "items": [
-        {
-          "title": "Slayin Alive",
-          "tier": "S",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps"
-        },
-        {
-          "title": "We Will Rock You",
-          "tier": "A",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps"
-        },
-        {
-          "title": "Guns N Encores",
-          "tier": "S",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps"
-        },
-        {
-          "title": "Smeech Operator",
-          "tier": "A",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps"
-        },
-        {
-          "title": "He's Electric",
-          "tier": "A",
-          "url": "https://mobalytics.gg/tft/guides/best-tft-pbe-comps"
-        }
-      ]
-    },
-    "tft_coach": {
-      "status": "ok",
-      "name": "TFT Coach",
-      "checked_at": "2026-11-29T01:32:13Z",
-      "last_attempt_at": "2026-11-29T01:32:13Z",
-      "url": "https://tftcoach.com/set-19/comps",
-      "items": [
-        {
-          "title": "Hyperpop Ziggs",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#hyperpop-ziggs"
-        },
-        {
-          "title": "Indie Seraphine",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#indie-seraphine"
-        },
-        {
-          "title": "Slayer Viego",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#slayer-viego"
-        },
-        {
-          "title": "Prodigy Malzahar",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#prodigy-malzahar"
-        },
-        {
-          "title": "Heartsteel Yone",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#heartsteel-yone"
-        },
-        {
-          "title": "Ionic Spark Jinx",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#ionic-spark-jinx"
-        },
-        {
-          "title": "Classical Jhin",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#classical-jhin"
-        },
-        {
-          "title": "K/DA Ahri",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#kda-ahri"
-        },
-        {
-          "title": "Pentakill Kayle",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#pentakill-kayle"
-        },
-        {
-          "title": "True Damage Yasuo",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#true-damage-yasuo"
-        },
-        {
-          "title": "Rock Vayne",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#rock-vayne"
-        },
-        {
-          "title": "Beach Pop Graves",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#beach-pop-graves"
-        },
-        {
-          "title": "R&B Mel",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#rnb-mel"
-        },
-        {
-          "title": "Swiftstriker Zeri",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#swiftstriker-zeri"
-        },
-        {
-          "title": "Gu Feng Xayah",
-          "tier": null,
-          "url": "https://tftcoach.com/set-19/comps#gu-feng-xayah"
-        }
-      ]
-    }
-  }
+  "articles": []
 }
