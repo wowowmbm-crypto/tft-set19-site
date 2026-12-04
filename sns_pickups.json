@@ -4,13 +4,13 @@
   "sources": {
     "X": {
       "checked_at": "2026/12/04",
-      "last_attempt_at": "2026-12-04 05:00:16Z",
+      "last_attempt_at": "2026-12-04T05:15:41Z",
       "status": "manual"
     },
     "YouTube": {
       "checked_at": "2026/12/04",
-      "last_attempt_at": "2026-12-04 05:00:16Z",
-      "status": "manual"
+      "last_attempt_at": "2026-12-04T05:15:41Z",
+      "status": "not_configured"
     }
   },
   "items": []

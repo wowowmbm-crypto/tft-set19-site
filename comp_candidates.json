@@ -1,20 +1,19 @@
 {
-  "checked_at": "2026-12-02 15:54:28Z",
+  "checked_at": "2026-12-04T05:15:41Z",
   "sources": {
     "tft_ninja": {
-      "name": "TFT Ninja · Patch 19.1ライブ",
+      "name": "TFT Ninja",
       "status": "ok",
-      "checked_at": "2026/12/03",
-      "url": "https://tft.ninja/comps?e=live",
-      "count": 0
+      "checked_at": "2026/12/04",
+      "count": 0,
+      "url": "https://tft.ninja/comps?e=live"
     },
     "pivot": {
-      "name": "PivotTFT · ライブ統計・ガイド",
+      "name": "PivotTFT",
       "status": "ok",
-      "checked_at": "2026/12/02",
-      "last_attempt_at": "2026-12-02 15:54:28Z",
-      "url": "https://www.pivottft.com/comps/",
-      "count": 6
+      "checked_at": "2026-12-04T05:15:41Z",
+      "last_attempt_at": "2026-12-04T05:15:41Z",
+      "url": "https://www.pivottft.com/comps/"
     },
     "notion": {
       "name": "Notion",
@@ -26,149 +25,220 @@
   },
   "candidates": [
     {
-      "id": "bodyguard-jax-reroll",
+      "id": "c8f379ca5dd1",
+      "name": "Beach Pop Taliyah",
+      "tier": null,
+      "statistical": false,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "name": "PivotTFT",
+          "title": "Beach Pop Taliyah",
+          "url": "https://www.pivottft.com/comps/beach-pop-taliyah/",
+          "checked_at": "2026-12-04T05:15:41Z"
+        }
+      ]
+    },
+    {
+      "id": "0d84452984ad",
       "name": "Bodyguard Jax Reroll",
       "tier": null,
-      "statistical": true,
+      "statistical": false,
       "source_count": 1,
       "sources": [
         {
           "id": "pivot",
-          "type": "stats",
           "name": "PivotTFT",
           "title": "Bodyguard Jax Reroll",
-          "url": "https://www.pivottft.com/stats/",
-          "checked_at": "2026/12/02",
-          "period": "全ランク · 12/1〜12/2",
-          "avp": 4.04,
-          "top4_rate": 60,
-          "win": 13,
-          "play_rate": 1.6,
-          "sample_size": 11344,
-          "total_boards": 716994
+          "url": "https://www.pivottft.com/comps/bodyguard-jax-reroll/",
+          "checked_at": "2026-12-04T05:15:41Z"
         }
       ]
     },
     {
-      "id": "slayer-briar-reroll",
-      "name": "Slayer Briar Reroll",
+      "id": "2d550cb4c3d7",
+      "name": "Heartsteel Aphelios",
       "tier": null,
-      "statistical": true,
+      "statistical": false,
       "source_count": 1,
       "sources": [
         {
           "id": "pivot",
-          "type": "stats",
           "name": "PivotTFT",
-          "title": "Slayer Briar Reroll",
-          "url": "https://www.pivottft.com/stats/",
-          "checked_at": "2026/12/02",
-          "period": "全ランク · 12/1〜12/2",
-          "avp": 4.07,
-          "top4_rate": 59,
-          "win": 13,
-          "play_rate": 2.3,
-          "sample_size": 16342,
-          "total_boards": 716994
+          "title": "Heartsteel Aphelios",
+          "url": "https://www.pivottft.com/comps/heartsteel-aphelios/",
+          "checked_at": "2026-12-04T05:15:41Z"
         }
       ]
     },
     {
-      "id": "ionic-spark-gwen",
+      "id": "5054e3003746",
       "name": "Ionic Spark Gwen",
       "tier": null,
-      "statistical": true,
+      "statistical": false,
       "source_count": 1,
       "sources": [
         {
           "id": "pivot",
-          "type": "stats",
           "name": "PivotTFT",
           "title": "Ionic Spark Gwen",
-          "url": "https://www.pivottft.com/stats/",
-          "checked_at": "2026/12/02",
-          "period": "全ランク · 12/1〜12/2",
-          "avp": 4.16,
-          "top4_rate": 56,
-          "win": 13,
-          "play_rate": 4.9,
-          "sample_size": 34805,
-          "total_boards": 716994
+          "url": "https://www.pivottft.com/comps/ionic-spark-gwen/",
+          "checked_at": "2026-12-04T05:15:41Z"
         }
       ]
     },
     {
-      "id": "kda-akali-reroll",
+      "id": "bfda34562929",
       "name": "K/DA Akali Reroll",
       "tier": null,
-      "statistical": true,
+      "statistical": false,
       "source_count": 1,
       "sources": [
         {
           "id": "pivot",
-          "type": "stats",
           "name": "PivotTFT",
           "title": "K/DA Akali Reroll",
-          "url": "https://www.pivottft.com/stats/",
-          "checked_at": "2026/12/02",
-          "period": "全ランク · 12/1〜12/2",
-          "avp": 4.19,
-          "top4_rate": 55,
-          "win": 16,
-          "play_rate": 6,
-          "sample_size": 42941,
-          "total_boards": 716994
+          "url": "https://www.pivottft.com/comps/k-da-akali-reroll/",
+          "checked_at": "2026-12-04T05:15:41Z"
         }
       ]
     },
     {
-      "id": "pentakill-kayle",
+      "id": "f66a4fcc90da",
       "name": "Pentakill Kayle",
       "tier": null,
-      "statistical": true,
+      "statistical": false,
       "source_count": 1,
       "sources": [
         {
           "id": "pivot",
-          "type": "stats",
           "name": "PivotTFT",
           "title": "Pentakill Kayle",
-          "url": "https://www.pivottft.com/stats/",
-          "checked_at": "2026/12/02",
-          "period": "全ランク · 12/1〜12/2",
-          "avp": 4.21,
-          "top4_rate": 57,
-          "win": 10,
-          "play_rate": 3.8,
-          "sample_size": 27090,
-          "total_boards": 716994
+          "url": "https://www.pivottft.com/comps/pentakill-kayle/",
+          "checked_at": "2026-12-04T05:15:41Z"
         }
       ]
     },
     {
-      "id": "rock-vayne",
+      "id": "f44c9e68b733",
       "name": "Rock Vayne",
       "tier": null,
-      "statistical": true,
+      "statistical": false,
       "source_count": 1,
       "sources": [
         {
           "id": "pivot",
-          "type": "stats",
           "name": "PivotTFT",
           "title": "Rock Vayne",
-          "url": "https://www.pivottft.com/stats/",
-          "checked_at": "2026/12/02",
-          "period": "全ランク · 12/1〜12/2",
-          "avp": 4.27,
-          "top4_rate": 56,
-          "win": 8,
-          "play_rate": 4.3,
-          "sample_size": 31015,
-          "total_boards": 716994
+          "url": "https://www.pivottft.com/comps/rock-vayne/",
+          "checked_at": "2026-12-04T05:15:41Z"
+        }
+      ]
+    },
+    {
+      "id": "a0e6edcb32c6",
+      "name": "Slayer Briar Reroll",
+      "tier": null,
+      "statistical": false,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "name": "PivotTFT",
+          "title": "Slayer Briar Reroll",
+          "url": "https://www.pivottft.com/comps/slayer-briar-reroll/",
+          "checked_at": "2026-12-04T05:15:41Z"
         }
       ]
     }
   ],
-  "articles": []
+  "articles": [],
+  "note": "候補発見用です。統計・ガイドの掲載内容を確認する前に、盤面や装備を構成ガイドへ自動登録しません。",
+  "feeds": {
+    "pivot": {
+      "status": "ok",
+      "name": "PivotTFT",
+      "checked_at": "2026-12-04T05:15:41Z",
+      "last_attempt_at": "2026-12-04T05:15:41Z",
+      "url": "https://www.pivottft.com/comps/",
+      "items": [
+        {
+          "title": "Beach Pop Taliyah",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/beach-pop-taliyah/"
+        },
+        {
+          "title": "Bodyguard Jax Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/bodyguard-jax-reroll/"
+        },
+        {
+          "title": "Classical Jhin",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/classical-jhin/"
+        },
+        {
+          "title": "Gu Feng Xayah",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/gu-feng-xayah/"
+        },
+        {
+          "title": "Hyperpop Ziggs Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/hyperpop-ziggs-reroll/"
+        },
+        {
+          "title": "Ionic Spark Gwen",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/ionic-spark-gwen/"
+        },
+        {
+          "title": "Ionic Spark Jinx",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/ionic-spark-jinx/"
+        },
+        {
+          "title": "K/DA Ahri",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/k-da-ahri/"
+        },
+        {
+          "title": "K/DA Akali Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/k-da-akali-reroll/"
+        },
+        {
+          "title": "Pentakill Kayle",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/pentakill-kayle/"
+        },
+        {
+          "title": "Prodigy Malzahar",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/prodigy-malzahar/"
+        },
+        {
+          "title": "Rock Vayne",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/rock-vayne/"
+        },
+        {
+          "title": "Slayer Briar Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/slayer-briar-reroll/"
+        },
+        {
+          "title": "Swiftstriker Zeri",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/swiftstriker-zeri/"
+        },
+        {
+          "title": "Heartsteel Aphelios",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/heartsteel-aphelios/"
+        }
+      ]
+    }
+  }
 }
