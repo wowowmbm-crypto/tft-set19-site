@@ -22,6 +22,12 @@ REGISTERED_SOURCES = {
     "classical": "Classical Jhin",
     "wall": "Choreographer Ahri",
     "renegade": "Swiftstriker Zeri",
+    "slayer_viego": "Viego Reroll",
+    "sona_max_cap": "R&B Sona",
+}
+
+REGISTERED_MATCHES = {
+    "sona_max_cap": "Silver+ · R&B別型・高ハイロール",
 }
 MIN_PLAY_RATE = 0.3
 MAX_CANDIDATES = 12
@@ -240,7 +246,7 @@ def update_registered_stats(site_html, source_comps, checked_at):
             "avp": source["avp"],
             "win": source["win"],
             "ref": title,
-            "match": "Silver+ · 直近1日",
+            "match": REGISTERED_MATCHES.get(comp_id, "Silver+ · 直近1日"),
             "source": "TFT Ninja",
             "url": SOURCE_URL,
             "checked": checked_at,

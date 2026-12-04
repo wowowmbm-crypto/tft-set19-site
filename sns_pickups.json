@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026/12/03",
+  "checked_at": "2026/12/04",
   "window_hours": 72,
   "sources": {
     "X": {
-      "checked_at": "2026/12/03",
-      "last_attempt_at": "2026-12-02 15:54:28Z",
+      "checked_at": "2026/12/04",
+      "last_attempt_at": "2026-12-04 05:00:16Z",
       "status": "manual"
     },
     "YouTube": {
-      "checked_at": "2026/12/03",
-      "last_attempt_at": "2026-12-02 15:54:28Z",
+      "checked_at": "2026/12/04",
+      "last_attempt_at": "2026-12-04 05:00:16Z",
       "status": "manual"
     }
   },
