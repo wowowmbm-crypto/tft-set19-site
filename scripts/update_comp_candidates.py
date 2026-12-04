@@ -313,8 +313,7 @@ def build_candidate_data(site_html, stats_payload, notion_payload, feeds, now):
     for key, record in groups.items():
         # Prefer the source with a published tier when choosing the card title.
         record["sources"].sort(key=lambda source: (source.get("tier") is None, tier_order.get(source.get("tier"), 4), source["id"]))
-        preferred = next((source["title"] for source in record["sources"] if source["id"] == "mobalytics"), None)
-        title = preferred or next((source["title"] for source in record["sources"] if source["id"] == "tft_coach"), None) or record["titles"][0]
+        title = record["sources"][0]["title"] if record["sources"] else record["titles"][0]
         stats = next((source for source in record["sources"] if source["id"] == "tft_ninja"), None)
         tier = next((source.get("tier") for source in record["sources"] if source.get("tier") in {"S", "A", "B", "C"}), None)
         candidates.append({
@@ -341,8 +340,13 @@ def build_candidate_data(site_html, stats_payload, notion_payload, feeds, now):
             "count": len(stats_items) if isinstance(stats_items, list) else 0,
             "url": stats_payload.get("source", "https://tft.ninja/comps?e=live"),
         },
-        "mobalytics": {key: feeds["mobalytics"].get(key) for key in ("name", "status", "checked_at", "last_attempt_at", "url")},
-        "tft_coach": {key: feeds["tft_coach"].get(key) for key in ("name", "status", "checked_at", "last_attempt_at", "url")},
+        **{
+            source_id: {
+                key: feed.get(key)
+                for key in ("name", "status", "checked_at", "last_attempt_at", "url")
+            }
+            for source_id, feed in feeds.items()
+        },
         "notion": {
             "name": "Notion",
             "status": notion_payload.get("status", "unknown"),
