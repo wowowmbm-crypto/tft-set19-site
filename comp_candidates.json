@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-04T05:15:41Z",
+  "checked_at": "2026-12-06T01:01:31Z",
   "sources": {
     "tft_ninja": {
       "name": "TFT Ninja",
       "status": "ok",
-      "checked_at": "2026/12/04",
+      "checked_at": "2026/12/06",
       "count": 0,
       "url": "https://tft.ninja/comps?e=live"
     },
     "pivot": {
       "name": "PivotTFT",
       "status": "ok",
-      "checked_at": "2026-12-04T05:15:41Z",
-      "last_attempt_at": "2026-12-04T05:15:41Z",
+      "checked_at": "2026-12-06T01:01:31Z",
+      "last_attempt_at": "2026-12-06T01:01:31Z",
       "url": "https://www.pivottft.com/comps/"
     },
     "notion": {
@@ -25,6 +25,22 @@
   },
   "candidates": [
     {
+      "id": "93deed6b742c",
+      "name": "Beach Pop Ashe Reroll",
+      "tier": null,
+      "statistical": false,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "name": "PivotTFT",
+          "title": "Beach Pop Ashe Reroll",
+          "url": "https://www.pivottft.com/comps/beach-pop-ashe-reroll/",
+          "checked_at": "2026-12-06T01:01:31Z"
+        }
+      ]
+    },
+    {
       "id": "c8f379ca5dd1",
       "name": "Beach Pop Taliyah",
       "tier": null,
@@ -36,7 +52,7 @@
           "name": "PivotTFT",
           "title": "Beach Pop Taliyah",
           "url": "https://www.pivottft.com/comps/beach-pop-taliyah/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     },
@@ -52,7 +68,23 @@
           "name": "PivotTFT",
           "title": "Bodyguard Jax Reroll",
           "url": "https://www.pivottft.com/comps/bodyguard-jax-reroll/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
+        }
+      ]
+    },
+    {
+      "id": "809d4f445796",
+      "name": "Heartsteel Ahri",
+      "tier": null,
+      "statistical": false,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "name": "PivotTFT",
+          "title": "Heartsteel Ahri",
+          "url": "https://www.pivottft.com/comps/heartsteel-ahri/",
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     },
@@ -68,7 +100,7 @@
           "name": "PivotTFT",
           "title": "Heartsteel Aphelios",
           "url": "https://www.pivottft.com/comps/heartsteel-aphelios/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     },
@@ -84,7 +116,23 @@
           "name": "PivotTFT",
           "title": "Ionic Spark Gwen",
           "url": "https://www.pivottft.com/comps/ionic-spark-gwen/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
+        }
+      ]
+    },
+    {
+      "id": "ffe59a5e6891",
+      "name": "Juggernaut Vayne",
+      "tier": null,
+      "statistical": false,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "name": "PivotTFT",
+          "title": "Juggernaut Vayne",
+          "url": "https://www.pivottft.com/comps/juggernaut-vayne/",
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     },
@@ -100,7 +148,7 @@
           "name": "PivotTFT",
           "title": "K/DA Akali Reroll",
           "url": "https://www.pivottft.com/comps/k-da-akali-reroll/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     },
@@ -116,7 +164,23 @@
           "name": "PivotTFT",
           "title": "Pentakill Kayle",
           "url": "https://www.pivottft.com/comps/pentakill-kayle/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
+        }
+      ]
+    },
+    {
+      "id": "44c6d4045e51",
+      "name": "Rock Aurora",
+      "tier": null,
+      "statistical": false,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "name": "PivotTFT",
+          "title": "Rock Aurora",
+          "url": "https://www.pivottft.com/comps/rock-aurora/",
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     },
@@ -132,7 +196,7 @@
           "name": "PivotTFT",
           "title": "Rock Vayne",
           "url": "https://www.pivottft.com/comps/rock-vayne/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     },
@@ -148,7 +212,23 @@
           "name": "PivotTFT",
           "title": "Slayer Briar Reroll",
           "url": "https://www.pivottft.com/comps/slayer-briar-reroll/",
-          "checked_at": "2026-12-04T05:15:41Z"
+          "checked_at": "2026-12-06T01:01:31Z"
+        }
+      ]
+    },
+    {
+      "id": "af223ceddead",
+      "name": "Trickshot Draven Reroll",
+      "tier": null,
+      "statistical": false,
+      "source_count": 1,
+      "sources": [
+        {
+          "id": "pivot",
+          "name": "PivotTFT",
+          "title": "Trickshot Draven Reroll",
+          "url": "https://www.pivottft.com/comps/trickshot-draven-reroll/",
+          "checked_at": "2026-12-06T01:01:31Z"
         }
       ]
     }
@@ -159,10 +239,55 @@
     "pivot": {
       "status": "ok",
       "name": "PivotTFT",
-      "checked_at": "2026-12-04T05:15:41Z",
-      "last_attempt_at": "2026-12-04T05:15:41Z",
+      "checked_at": "2026-12-06T01:01:31Z",
+      "last_attempt_at": "2026-12-06T01:01:31Z",
       "url": "https://www.pivottft.com/comps/",
       "items": [
+        {
+          "title": "Classical Jhin",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/classical-jhin/"
+        },
+        {
+          "title": "K/DA Akali Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/k-da-akali-reroll/"
+        },
+        {
+          "title": "Swiftstriker Zeri",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/swiftstriker-zeri/"
+        },
+        {
+          "title": "Gu Feng Xayah",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/gu-feng-xayah/"
+        },
+        {
+          "title": "Hyperpop Ziggs Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/hyperpop-ziggs-reroll/"
+        },
+        {
+          "title": "Juggernaut Vayne",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/juggernaut-vayne/"
+        },
+        {
+          "title": "Rock Aurora",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/rock-aurora/"
+        },
+        {
+          "title": "Slayer Briar Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/slayer-briar-reroll/"
+        },
+        {
+          "title": "Trickshot Draven Reroll",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/trickshot-draven-reroll/"
+        },
         {
           "title": "Beach Pop Taliyah",
           "tier": null,
@@ -174,19 +299,9 @@
           "url": "https://www.pivottft.com/comps/bodyguard-jax-reroll/"
         },
         {
-          "title": "Classical Jhin",
+          "title": "Heartsteel Ahri",
           "tier": null,
-          "url": "https://www.pivottft.com/comps/classical-jhin/"
-        },
-        {
-          "title": "Gu Feng Xayah",
-          "tier": null,
-          "url": "https://www.pivottft.com/comps/gu-feng-xayah/"
-        },
-        {
-          "title": "Hyperpop Ziggs Reroll",
-          "tier": null,
-          "url": "https://www.pivottft.com/comps/hyperpop-ziggs-reroll/"
+          "url": "https://www.pivottft.com/comps/heartsteel-ahri/"
         },
         {
           "title": "Ionic Spark Gwen",
@@ -204,11 +319,6 @@
           "url": "https://www.pivottft.com/comps/k-da-ahri/"
         },
         {
-          "title": "K/DA Akali Reroll",
-          "tier": null,
-          "url": "https://www.pivottft.com/comps/k-da-akali-reroll/"
-        },
-        {
           "title": "Pentakill Kayle",
           "tier": null,
           "url": "https://www.pivottft.com/comps/pentakill-kayle/"
@@ -219,24 +329,19 @@
           "url": "https://www.pivottft.com/comps/prodigy-malzahar/"
         },
         {
+          "title": "Heartsteel Aphelios",
+          "tier": null,
+          "url": "https://www.pivottft.com/comps/heartsteel-aphelios/"
+        },
+        {
           "title": "Rock Vayne",
           "tier": null,
           "url": "https://www.pivottft.com/comps/rock-vayne/"
         },
         {
-          "title": "Slayer Briar Reroll",
+          "title": "Beach Pop Ashe Reroll",
           "tier": null,
-          "url": "https://www.pivottft.com/comps/slayer-briar-reroll/"
-        },
-        {
-          "title": "Swiftstriker Zeri",
-          "tier": null,
-          "url": "https://www.pivottft.com/comps/swiftstriker-zeri/"
-        },
-        {
-          "title": "Heartsteel Aphelios",
-          "tier": null,
-          "url": "https://www.pivottft.com/comps/heartsteel-aphelios/"
+          "url": "https://www.pivottft.com/comps/beach-pop-ashe-reroll/"
         }
       ]
     }
